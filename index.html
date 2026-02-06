@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gengs Shop | Standoff 2 Accounts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff6a00; /* Глубокий оранжевый под стиль Standoff */
+            --secondary: #ee0979; 
+            --bg: #0d0d0d;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            background: radial-gradient(circle at top right, #3d1a00, #0d0d0d 60%);
+        }
+
+        header {
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: clamp(2rem, 10vw, 3.5rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #ff6a00, #ffae00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(255, 106, 0, 0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            transition: 0.5s ease-in-out;
+        }
+
+        /* Карточка товара */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 15px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+            border-color: var(--primary);
+            box-shadow: 0 15px 40px rgba(255, 106, 0, 0.15);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 15px 0;
+        }
+
+        .price {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: #ffae00;
+        }
+
+        .btn-why {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            font-weight: 900;
+            transition: 0.3s;
+        }
+
+        .btn-why:hover { background: #fff; color: #000; }
+
+        .btn-buy {
+            background: linear-gradient(45deg, var(--primary), #ffae00);
+            color: #000;
+            text-decoration: none;
+            text-align: center;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .btn-buy:hover {
+            box-shadow: 0 0 20px rgba(255, 106, 0, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Страница ПОЧЕМУ */
+        #faq-page {
+            position: fixed;
+            top: 0;
+            left: 100%;
+            width: 100%;
+            height: 100%;
+            background: #0d0d0d;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            transition: 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        #faq-page.active { left: 0; }
+
+        .faq-content {
+            max-width: 600px;
+            background: rgba(255, 106, 0, 0.05);
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 106, 0, 0.2);
+        }
+
+        .faq-content h2 { color: var(--primary); margin-bottom: 15px; font-size: 1.8rem; }
+        .faq-content p { color: #bbb; line-height: 1.6; margin-bottom: 25px; }
+        .date { color: #555; display: block; margin-bottom: 10px; font-weight: bold; }
+
+        .btn-back {
+            background: transparent;
+            border: 1px solid #444;
+            color: #fff;
+            padding: 10px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .ui-hidden { transform: translateX(-50px); opacity: 0; pointer-events: none; }
+    </style>
+</head>
+<body>
+
+<div id="main-content">
+    <header>
+        <h1>Gengs Standoff Store</h1>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <img src="photos/1.jpg" alt="Standoff Account">
+            <h3>Аккаунт #1 [Нож + Скины]</h3>
+            <div class="price-row">
+                <div class="price">750 ₽</div>
+                <button class="btn-why" onclick="toggleFAQ()">ПОЧЕМУ?</button>
+            </div>
+            <a href="https://t.me/god3eye" class="btn-buy">Купить</a>
+        </div>
+
+        <div class="card">
+            <img src="photos/2.jpg" alt="Standoff Account">
+            <h3>Аккаунт #2 [Full Arcane]</h3>
+            <div class="price-row">
+                <div class="price">1200 ₽</div>
+                <button class="btn-why" onclick="toggleFAQ()">ПОЧЕМУ?</button>
+            </div>
+            <a href="https://t.me/god3eye" class="btn-buy">Купить</a>
+        </div>
+
+        <div class="card">
+            <img src="photos/3.jpg" alt="Standoff Account">
+            <h3>Аккаунт #3 [Old Inventory]</h3>
+            <div class="price-row">
+                <div class="price">2500 ₽</div>
+                <button class="btn-why" onclick="toggleFAQ()">ПОЧЕМУ?</button>
+            </div>
+            <a href="https://t.me/god3eye" class="btn-buy">Купить</a>
+        </div>
+    </div>
+</div>
+
+<section id="faq-page">
+    <div class="faq-content">
+        <span class="date">February 05, 2026</span>
+        <h2>Почему же аккаунты так дешево продаются?</h2>
+        <p>Все просто! Большая часть наших аккаунтов фишинговые.<br>
+        А также мы скупаем оптом аккаунты, которые продаются по минимальной цене и мониторим ПРАКТИЧЕСКИ все маркетплейсы с аккаунтами.</p>
+        
+        <h2>А что на счет слетов/банов аккаунтов?</h2>
+        <p>Все предусмотрено и вам не стоит беспокоится на счет этого, все наши аккаунты безопасно защищены от прежнего владельца, а все данные (пароли, логины и тд.) сменены.</p>
+        
+        <button class="btn-back" onclick="toggleFAQ()">← НАЗАД</button>
+    </div>
+</section>
+
+<script>
+    function toggleFAQ() {
+        document.getElementById('faq-page').classList.toggle('active');
+        document.getElementById('main-content').classList.toggle('ui-hidden');
+    }
+</script>
+
+</body>
+</html>
